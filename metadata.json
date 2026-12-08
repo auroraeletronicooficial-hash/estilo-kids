@@ -1,0 +1,6 @@
+{
+  "name": "Estilo Kids – Moda Infantil",
+  "description": "Plataforma completa de e-commerce de moda infantil com loja virtual e painel administrativo integrado para a Estilo Kids.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

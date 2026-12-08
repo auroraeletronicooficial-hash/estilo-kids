@@ -1,0 +1,302 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront profile, branding, shipping, payment options, and message templates.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "bannerUrl": { "type": "string", "maxLength": 1000 },
+        "sideBannerUrl": { "type": "string", "maxLength": 1000 },
+        "promoBannerUrl": { "type": "string", "maxLength": 1000 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "instagram": { "type": "string", "maxLength": 200 },
+        "facebook": { "type": "string", "maxLength": 200 },
+        "tiktok": { "type": "string", "maxLength": 200 },
+        "otherSocial": { "type": "string", "maxLength": 200 },
+        "shippingMethods": { "type": "array" },
+        "paymentMethods": { "type": "array" },
+        "messageTemplates": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "whatsapp", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category for organizing the Estilo Kids catalog.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 1500 },
+        "active": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Public storefront product catalog entry (excludes acquisition cost and supplier margins).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "description": { "type": "string", "maxLength": 4000 },
+        "characteristics": { "type": "array" },
+        "images": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 1500 },
+        "salePrice": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "showPromo": { "type": "boolean" },
+        "variations": { "type": "array" },
+        "totalStock": { "type": "number" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sku", "categoryId", "salePrice", "promoPrice", "showPromo", "variations", "totalStock", "active", "createdAt", "updatedAt"]
+    },
+    "ProductPrivate": {
+      "title": "ProductPrivate",
+      "description": "Admin-only financial and supplier metadata for a product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "costPrice": { "type": "number" },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "internalNotes": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "costPrice", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with immutable line-item pricing snapshot.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "customerFirstName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customerLastName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customerEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "address": { "type": "object" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "shippingMethod": { "type": "string", "maxLength": 120 },
+        "paymentMethod": { "type": "string", "maxLength": 120 },
+        "paymentStatus": { "type": "string", "enum": ["Aguardando confirmação", "Pagamento aprovado", "Recusado", "Estornado"] },
+        "status": { "type": "string", "enum": ["Pedido recebido", "Aguardando confirmação", "Pagamento aprovado", "Em preparação", "Pronto para envio", "Enviado", "Entregue", "Cancelado"] },
+        "trackingCode": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "statusHistory": { "type": "array" },
+        "syncedToBackoffice": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerFirstName", "customerLastName", "customerEmail", "customerPhone", "address", "items", "subtotal", "discount", "shippingCost", "totalAmount", "shippingMethod", "paymentMethod", "paymentStatus", "status", "syncedToBackoffice", "createdAt", "updatedAt"]
+    },
+    "OrderNotification": {
+      "title": "OrderNotification",
+      "description": "Audit log of WhatsApp or email status updates sent for an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "channel": { "type": "string", "enum": ["whatsapp", "email"] },
+        "templateKey": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "sentBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "channel", "message", "sentBy", "createdAt"]
+    },
+    "StockHold": {
+      "title": "StockHold",
+      "description": "Temporary non-PII stock reservation created during checkout and reconciled by admin.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "variationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "quantity": { "type": "number" },
+        "settled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "productId", "variationId", "quantity", "settled", "createdAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Deduplicated customer profile aggregated from orders (Admin-only PII).",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "lastName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "lastAddress": { "type": "object" },
+        "totalOrders": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "lastOrderAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["firstName", "lastName", "fullName", "email", "totalOrders", "totalSpent", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Merchandise supplier record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Ativo", "Inativo"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "status", "createdAt", "updatedAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Merchandise purchase order from a supplier.",
+      "type": "object",
+      "properties": {
+        "supplierId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "supplierName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "purchaseDate": { "type": "string", "maxLength": 40 },
+        "invoiceNumber": { "type": "string", "maxLength": 80 },
+        "items": { "type": "array" },
+        "additionalExpenses": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 80 },
+        "paymentStatus": { "type": "string", "enum": ["Pendente", "Pago", "Parcial"] },
+        "status": { "type": "string", "enum": ["Pendente", "Parcialmente recebida", "Recebida"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "stockUpdated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["supplierId", "supplierName", "purchaseDate", "items", "additionalExpenses", "totalAmount", "paymentMethod", "paymentStatus", "status", "stockUpdated", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Audit log of inventory additions, order deductions, returns, adjustments, and losses.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "sku": { "type": "string", "maxLength": 60 },
+        "variationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "variationLabel": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["Entrada por compra", "Saída por pedido", "Devolução", "Ajuste manual", "Perda ou avaria"] },
+        "quantityDelta": { "type": "number" },
+        "previousStock": { "type": "number" },
+        "newStock": { "type": "number" },
+        "referenceType": { "type": "string", "maxLength": 40 },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "variationId", "type", "quantityDelta", "previousStock", "newStock", "createdBy", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operational expense entry for profit calculation.",
+      "type": "object",
+      "properties": {
+        "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "enum": ["Frete", "Embalagens", "Taxas", "Publicidade", "Outras despesas"] },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["description", "category", "amount", "date", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin user record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/storeSettings/{configId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Store profile, branding, shipping, payment options, and message templates."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront product catalog."
+    },
+    "/productPrivate/{productId}": {
+      "schema": { "$ref": "#/entities/ProductPrivate" },
+      "description": "Admin-only cost prices and supplier links."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders."
+    },
+    "/orders/{orderId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/OrderNotification" },
+      "description": "Order update notifications sent via WhatsApp or email."
+    },
+    "/stockHolds/{holdId}": {
+      "schema": { "$ref": "#/entities/StockHold" },
+      "description": "Non-PII checkout stock reservations."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Admin-only deduplicated customer profiles."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Merchandise suppliers."
+    },
+    "/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Supplier purchase orders."
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Inventory movement audit logs."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Operational expenses."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin UIDs."
+    }
+  }
+}
